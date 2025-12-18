@@ -228,4 +228,60 @@ onPullDownRefresh(() => {
   padding: 60rpx 0;
   font-size: 28rpx;
 }
+/* 增加页面整体呼吸感 */
+.page-padding {
+  padding: 32rpx;
+}
+
+.hero {
+  padding: 60rpx 40rpx;
+  background: radial-gradient(circle at top right, #818cf8, #6366f1);
+  position: relative;
+  z-index: 1;
+  border-radius: 40rpx;
+}
+
+/* 增加背景装饰圆圈，提升细节感 */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -100rpx;
+  right: -100rpx;
+  width: 300rpx;
+  height: 300rpx;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.title {
+  font-size: 56rpx;
+  letter-spacing: -1rpx; /* 紧凑的字间距更有高级感 */
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.user-chip {
+  /* 磨砂玻璃效果 */
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.search {
+  margin-top: -30rpx; /* 负外边距让搜索框悬浮在 Hero 之上，增加层次感 */
+  z-index: 10;
+  border-radius: var(--radius-lg);
+  padding: 32rpx;
+}
+
+.input {
+  background: #f1f5f9;
+  border: 2rpx solid transparent;
+}
+
+.input:focus {
+  background: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4rpx var(--primary-light);
+}
 </style>

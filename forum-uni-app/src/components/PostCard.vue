@@ -29,67 +29,56 @@ const displayTime = computed(() => formatDate(props.post.updatedAt || props.post
 
 <style scoped>
 .card {
-  padding: 32rpx;
-  margin-bottom: 24rpx;
-  border-radius: var(--radius-lg);
-  background: #fff;
-  border: 3rpx solid #e2e8f0;
-  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
-  position: relative;
+  padding: 40rpx;
+  margin-bottom: 32rpx;
+  border: none;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* 移除硬性的边框条，改用更隐晦的侧边线 */
 .card::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 8rpx;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  width: 6rpx;
+  background: var(--primary);
+  opacity: 0.6;
 }
 
 .card:active {
-  transform: translateY(-4rpx);
-  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.2);
-  border-color: #c7d2fe;
+  transform: scale(0.98); /* 点击缩放反馈 */
+  box-shadow: var(--shadow-md);
 }
 
 .title {
-  font-size: 34rpx;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 16rpx;
-  line-height: 1.5;
-  padding-left: 8rpx;
+  font-size: 36rpx;
+  color: #1e293b;
+  font-weight: 600;
+  margin-bottom: 20rpx;
 }
 
 .summary {
+  color: #64748b;
   font-size: 28rpx;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  margin-bottom: 20rpx;
-  padding-left: 8rpx;
+  line-height: 1.6;
+  /* 限制行数，保持整洁 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16rpx;
-  color: var(--muted);
-  font-size: 24rpx;
-  padding: 16rpx 8rpx 0;
-  border-top: 2rpx solid #f1f5f9;
+  border-top: 1rpx solid #f8fafc;
+  padding-top: 24rpx;
+  margin-top: 24rpx;
 }
 
 .author {
-  font-weight: 600;
   color: var(--primary);
-  background: var(--primary-light);
-  padding: 4rpx 12rpx;
-  border-radius: 999rpx;
+  background: #f5f3ff;
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  font-weight: 500;
 }
 
 .dot {
@@ -104,8 +93,6 @@ const displayTime = computed(() => formatDate(props.post.updatedAt || props.post
 }
 
 .time {
-  margin-left: auto;
-  color: var(--muted);
-  font-size: 22rpx;
+  font-variant-numeric: tabular-nums; /* 等宽数字显示更整齐 */
 }
 </style>

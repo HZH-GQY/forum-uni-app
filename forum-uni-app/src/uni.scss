@@ -76,41 +76,44 @@ $uni-color-paragraph: #3f536e; // 文章段落颜色
 $uni-font-size-paragraph: 15px;
 
 /* 自定义全局样式 */
+/* 修改 src/uni.scss 中的自定义全局样式部分 */
 page {
-  --bg: #f5f7fa;
+  /* 调色盘：使用更柔和的深蓝灰色代替纯黑 */
+  --bg: #f8fafc;
   --card: #ffffff;
-  --text: #1a202c;
-  --text-secondary: #4a5568;
-  --muted: #718096;
-  --border: #e2e8f0;
-  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
+  --text: #0f172a;           /* 更深邃的文字颜色 */
+  --text-secondary: #475569;
+  --muted: #94a3b8;
+  --border: #f1f5f9;         /* 更浅的边框，减少视觉分割感 */
+  
+  /* 品牌色：使用更具现代感的 Indigo 靛蓝色 */
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
   --primary-light: #eef2ff;
-  --success: #10b981;
-  --danger: #ef4444;
+  
+  /* 阴影：使用多层阴影模拟真实物理厚度 */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  
+  /* 圆角：全面采用大圆角设计 */
   --radius-sm: 12rpx;
-  --radius-md: 16rpx;
-  --radius-lg: 20rpx;
+  --radius-md: 20rpx;
+  --radius-lg: 32rpx;
+
   background-color: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  /* 使用系统字体堆栈，确保文字渲染平滑 */
+  font-family: 'Inter', -apple-system, system-ui, sans-serif;
 }
-
 .page-padding {
   padding: 24rpx;
 }
 
 .primary-btn {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius-md);
-  box-shadow: 0 4rpx 12rpx rgba(79, 70, 229, 0.2);
-  font-weight: 500;
-  transition: all 0.3s ease;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 10rpx 15rpx -3rpx rgba(99, 102, 241, 0.3) !important;
 }
 
 .primary-btn:active {
@@ -134,11 +137,9 @@ page {
 }
 
 .card {
-  background: var(--card);
-  border: 1rpx solid var(--border);
-  border-radius: var(--radius-md);
+  border: none !important; /* 移除描边，改用投影 */
   box-shadow: var(--shadow-sm);
-  transition: all 0.2s ease;
+  background: var(--card);
 }
 
 .muted {
